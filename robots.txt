@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cashflores928.github.io/MFF/sitemap.xml
