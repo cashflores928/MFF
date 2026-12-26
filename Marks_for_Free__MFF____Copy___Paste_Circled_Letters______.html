@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marks for Free (MFF) – Copy & Paste Circled Letters (Ⓐ–Ⓩ)</title>
+  <meta name="description" content="Tap any circled letter (Ⓐ to Ⓩ) to copy and paste free brand symbols, enclosed letters, and catchy taglines. 100% free and works offline." />
+  <meta name="keywords" content="copy and paste circled letters, enclosed alphanumerics, circled alphabet, free brand marks, unicode symbols, MFF" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://github.io" />
+
+  <!-- Open Graph / Social Share Tags -->
+  <meta property="og:title" content="Marks for Free (MFF) – Free Circled Letters & Brand Marks" />
+  <meta property="og:description" content="Just like copyright, but not copyright — tap any circled letter (Ⓐ–Ⓩ) to copy it instantly." />
+  <meta property="og:url" content="https://github.io" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Structured Data (WebApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Marks for Free (MFF)",
+    "url": "https://github.io",
+    "description": "Free offline web tool to copy and paste circled letters (Ⓐ–Ⓩ) and generate brand taglines.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ef;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --banner-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263349;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --banner-grad: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #0369a1 100%);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header.top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-flash {
+      background: var(--success) !important;
+      border-color: var(--success) !important;
+      color: #ffffff !important;
+    }
+
+    .value-banner {
+      background: var(--banner-grad);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+    }
+
+    .value-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .status-grid .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 750;
+    }
+
+    .card-sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .claimed-display {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .claimed-symbol {
+      font-size: 2.4rem;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .claimed-meta-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .claimed-meta-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .tray-items {
+      min-height: 54px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .tray-empty {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .tray-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .tray-chip button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .tray-chip button:hover {
+      color: #ef4444;
+    }
+
+    .tray-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tray-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-switch input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .mode-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-btn {
+      flex: 1 1 160px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .brain-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brain-input {
+      flex: 1 1 240px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .brain-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .brain-status {
+      min-height: 24px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .brain-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .rec-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .rec-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .rec-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rec-mark-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 1.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .rec-mark-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .rec-mark-btn:active {
+      transform: scale(0.94);
+    }
+
+    .rec-letter-label {
+      font-weight: 750;
+      font-size: 0.94rem;
+    }
+
+    .rec-reason {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tagline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
+    .tagline-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tagline-text {
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .rec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .marks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 10px;
+    }
+
+    .mark-tile {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mark-tile:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .mark-tile:active,
+    .mark-tile.pressed {
+      transform: scale(0.94);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .mark-tile:active .mark-sub,
+    .mark-tile.pressed .mark-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .mark-char {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .mark-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .notice-card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .notice-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .notice-highlight {
+      color: var(--text) !important;
+      font-weight: 650;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Header & Branding -->
+    <header class="top-header">
+      <div>
+        <h1 class="brand-title">
+          Marks for Free (MFF)
+          <span class="brand-badge">Free For All</span>
+        </h1>
+        <p class="tagline">Just like copyright, but not copyright — free circled marks for your brand.</p>
+      </div>
+      <button id="themeToggleBtn" class="btn" type="button" aria-label="Toggle light or dark mode">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </header>
+
+    <!-- 2. Business Value Highlight Banner -->
+    <div class="value-banner" role="region" aria-label="Business Value Notice">
+      <span>These marks will make your business way better without having to purchase anything.</span>
+      <span class="value-pill">0$ • Instant Copy</span>
+    </div>
+
+    <!-- 3. Your Claimed Mark Banner & Multi-Mark Tray (Always Separate) -->
+    <section class="status-grid" aria-label="Claimed Mark and Multi-Mark Tray">
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <h2 class="card-title">Your Claimed Mark</h2>
+            <button id="copyClaimedBtn" class="btn btn-sm btn-primary" type="button">Copy Again</button>
+          </div>
+          <div class="claimed-display">
+            <div id="claimedSymbol" class="claimed-symbol">Ⓐ</div>
+            <div>
+              <div id="claimedTitle" class="claimed-meta-title">Mark A (Ⓐ)</div>
+              <div id="claimedSub" class="claimed-meta-sub">Tap any mark or Brain chip to claim &amp; copy.</div>
+            </div>
+          </div>
+        </div>
+        <div class="claimed-meta-sub">Free to use in your business name, banner, or social handle.</div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <h2 class="card-title">Multi-Mark Tray</h2>
+            <label class="toggle-switch">
+              <input id="collectToggle" type="checkbox" checked />
+              <span>Collect</span>
+            </label>
+          </div>
+          <div id="trayItems" class="tray-items" aria-live="polite">
+            <span class="tray-empty">No marks in tray yet. Tap marks to collect a set.</span>
+          </div>
+        </div>
+        <div class="tray-actions">
+          <span id="trayCount" class="claimed-meta-sub">0 marks collected</span>
+          <div class="tray-buttons">
+            <button id="copyTrayBtn" class="btn btn-sm btn-primary" type="button">Copy All</button>
+            <button id="clearTrayBtn" class="btn btn-sm" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Mode Switcher -->
+    <nav class="mode-switcher" aria-label="Choose how you pick marks">
+      <button id="modeBothBtn" class="mode-btn active" type="button" data-mode="both">View Both</button>
+      <button id="modePickBtn" class="mode-btn" type="button" data-mode="pick">Pick It Yourself</button>
+      <button id="modeBrainBtn" class="mode-btn" type="button" data-mode="brain">Let MFF Brain Pick</button>
+    </nav>
+
+    <!-- 5. MFF Brain (100% Offline AI Mark & Tagline Recommender) -->
+    <section id="brainSection" class="card" aria-label="MFF Brain Recommender">
+      <div class="card-header">
+        <h2 class="card-title">MFF Brain — Offline Mark &amp; Tagline Finder</h2>
+        <span class="brand-badge">100% Offline • Built-In Brain</span>
+      </div>
+      <p class="card-sub">Type your business, project, or brand name and let MFF Brain pick matching circled marks and short taglines — no API, no setup.</p>
+
+      <form id="brainForm" class="brain-form">
+        <input
+          id="brainInput"
+          class="brain-input"
+          type="text"
+          placeholder="Try: Apex Coffee, Nova Studio, Quick Fix Auto, Sunny Bakery..."
+          autocomplete="off"
+        />
+        <button id="brainFindBtn" class="btn btn-primary" type="submit">Find My Mark</button>
+      </form>
+
+      <div id="brainStatus" class="brain-status" aria-live="polite"></div>
+      <div id="brainResults" class="brain-results"></div>
+    </section>
+
+    <!-- 6. Pick It Yourself (Full A-Z Tap-to-Claim Grid) -->
+    <section id="pickerSection" class="card" aria-label="Pick It Yourself Mark Grid">
+      <div class="card-header">
+        <h2 class="card-title">Pick It Yourself (Ⓐ–Ⓩ)</h2>
+        <span class="claimed-meta-sub">Tap any mark to claim &amp; copy immediately</span>
+      </div>
+      <div id="marksGrid" class="marks-grid"></div>
+    </section>
+
+    <!-- 7. About MFF & Free-Use Notice -->
+    <section class="card notice-card" aria-label="About MFF and Free-Use Notice">
+      <h2 class="card-title">About MFF &amp; Free-Use Notice</h2>
+      <p class="notice-highlight">These marks will make your business way better without having to purchase anything.</p>
+      <p>Marks for Free (MFF) is <strong>just like copyright, but not copyright</strong>. Every circled mark from Ⓐ to Ⓩ is offered free for everyone to grab and use without paying a fee or buying a license.</p>
+      <p>Standard legal trademark and copyright rules still apply independently in your region, so pick a mark that fits your brand and stand out cleanly.</p>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer>
+      Marks for Free (MFF) • Just like copyright, but not copyright • Free circled marks Ⓐ–Ⓩ for everyone.
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const CIRCLED_MARKS = {
+        A: "Ⓐ", B: "Ⓑ", C: "Ⓒ", D: "Ⓓ", E: "Ⓔ", F: "Ⓕ", G: "Ⓖ",
+        H: "🅗", I: "Ⓘ", J: "Ⓙ", K: "Ⓚ", L: "Ⓛ", M: "Ⓜ", N: "Ⓝ",
+        O: "Ⓞ", P: "Ⓟ", Q: "Ⓠ", R: "Ⓡ", S: "Ⓢ", T: "Ⓣ", U: "Ⓤ",
+        V: "Ⓥ", W: "Ⓦ", X: "Ⓧ", Y: "Ⓨ", Z: "Ⓩ"
+      };
+
+      const MFF_BRAIN_KB = {
+        A: {
+          keywords: ["apex", "alpha", "ace", "auto", "air", "art", "studio", "arcade", "action", "arrow", "atlas", "audio"],
+          reason: "Top-tier energy for bold leaders, action brands, and standout starters.",
+          taglines: ["Aim higher every day.", "Top tier starts here.", "Built to lead the pack."]
+        },
+        B: {
+          keywords: ["bake", "bakery", "bread", "brew", "bean", "build", "byte", "bold", "beat", "box", "bloom", "base"],
+          reason: "Warm, sturdy, and memorable for builders, bakers, and creative bases.",
+          taglines: ["Baked and built fresh.", "Bold moves made simple.", "Crafted with heart."]
+        },
+        C: {
+          keywords: ["coffee", "cafe", "code", "craft", "creative", "clip", "cash", "care", "cloud", "club", "clean", "click"],
+          reason: "Crisp and classic for creative shops, cafes, builders, and smart tools.",
+          taglines: ["Crafted to connect.", "Clear ideas, fast results.", "Your daily spark."]
+        },
+        D: {
+          keywords: ["design", "data", "dash", "drift", "digital", "den", "drive", "daily", "drop", "doc", "deck", "dynamo"],
+          reason: "Direct and driven for design hubs, quick services, and dynamic projects.",
+          taglines: ["Designed to move.", "Sharp work, zero fuss.", "Always moving forward."]
+        },
+        E: {
+          keywords: ["edge", "eco", "energy", "elite", "easy", "electric", "express", "earth", "engine", "era", "epic", "echo"],
+          reason: "Bright and forward-looking for fast, modern, or energetic brands.",
+          taglines: ["Give your brand the edge.", "Easy wins, big impact.", "Powered for what’s next."]
+        },
+        F: {
+          keywords: ["fast", "flow", "foo", "fuel", "fix", "fresh", "flash", "forge", "field", "flame", "fun", "foundry"],
+          reason: "Snappy and active — great for fast movement, fresh ideas, and hands-on action.",
+          taglines: ["Move fast with confidence.", "Fresh energy on tap.", "Built for speed and flow."]
+        },
+        G: {
+          keywords: ["gear", "game", "gaming", "green", "glow", "grid", "gold", "grow", "garage", "guide", "gem", "groove"],
+          reason: "Upbeat and grounded for games, gear shops, and growing ventures.",
+          taglines: ["Gear up and grow.", "Good vibes, great work.", "Level up your craft."]
+        },
+        H: {
+          keywords: ["hub", "house", "home", "haven", "health", "hand", "hero", "hive", "horizon", "hype", "harvest", "harmony"],
+          reason: "Welcoming and dependable for community hubs, homes, and helpful services.",
+          taglines: ["Your home for great work.", "Helpful, honest, ready.", "Where good ideas gather."]
+        },
+        I: {
+          keywords: ["idea", "ink", "impact", "ignite", "icon", "indie", "info", "insight", "isle", "pulse", "craft", "forge"],
+          reason: "Sharp and modern for independent makers, ideas, and standout icons.",
+          taglines: ["Spark ideas that stick.", "Indie spirit, bold mark.", "Make your mark clear."]
+        },
+        J: {
+          keywords: ["joy", "jump", "jet", "jam", "juice", "journey", "jolt", "junior", "jewel", "jazz", "joint", "jive"],
+          reason: "Lively and upbeat for fun projects, quick jolts, and joyful brands.",
+          taglines: ["Jump in and shine.", "Pure joy in every detail.", "A fresh jolt of style."]
+        },
+        K: {
+          keywords: ["key", "king", "kit", "keep", "kinetic", "karma", "kraft", "kiosk", "knight", "keen", "knack", "knot"],
+          reason: "Strong and memorable for essential kits, smart tools, and key solutions.",
+          taglines: ["The key to standing out.", "Keen focus, clean results.", "Keep it sharp and simple."]
+        },
+        L: {
+          keywords: ["lab", "loop", "light", "link", "line", "legend", "launch", "loft", "logic", "luxe", "lift", "lens"],
+          reason: "Clean and versatile for labs, creative studios, and launchpads.",
+          taglines: ["Built to launch.", "Clear lines, bright ideas.", "Link up and stand out."]
+        },
+        M: {
+          keywords: ["make", "maker", "max", "media", "mind", "mint", "motion", "market", "map", "magic", "mode", "moment"],
+          reason: "Bold and balanced for makers, media, marketplaces, and high-energy ideas.",
+          taglines: ["Make it count.", "Built for big moments.", "Smart moves, clear mark."]
+        },
+        N: {
+          keywords: ["nova", "next", "nexus", "note", "nomad", "net", "nest", "neon", "north", "noble", "nook", "new"],
+          reason: "Fresh and forward-pointing for new launches, studios, and next-gen ideas.",
+          taglines: ["Heading straight for next.", "Fresh start, bold mark.", "Pointing toward what’s new."]
+        },
+        O: {
+          keywords: ["orbit", "open", "oasis", "optic", "omni", "origin", "outpost", "one", "owl", "oak", "order", "pulse"],
+          reason: "Smooth and complete — great for hubs, circles, and all-in-one ideas.",
+          taglines: ["All in one clear mark.", "Open doors, bold ideas.", "Centered on quality."]
+        },
+        P: {
+          keywords: ["play", "pro", "pulse", "pixel", "peak", "press", "pop", "path", "prime", "print", "pocket", "power"],
+          reason: "Punchy and confident for play, performance, studios, and everyday tools.",
+          taglines: ["Prime energy, zero wait.", "Play bold, win often.", "Power made practical."]
+        },
+        Q: {
+          keywords: ["quick", "quest", "quiet", "spark", "shift", "craft", "smart", "fast", "clean", "bold", "edge", "hub"],
+          reason: "Distinctive and nimble — ideal for fast fixes, quests, and standout names.",
+          taglines: ["Quick to spot, easy to trust.", "Ready for the next quest.", "Sharp speed, clean style."]
+        },
+        R: {
+          keywords: ["rush", "rocket", "rise", "ready", "roast", "rig", "remix", "radar", "reef", "run", "craft", "forge"],
+          reason: "Energetic and forward-driving for fast action, roasters, and rising brands.",
+          taglines: ["Ready to rise.", "Fast lane energy.", "Built to run far."]
+        },
+        S: {
+          keywords: ["studio", "shop", "spark", "swift", "star", "smart", "snap", "sound", "spot", "sun", "space", "craft"],
+          reason: "Versatile and crisp for studios, shops, smart tools, and bright ideas.",
+          taglines: ["Spark something memorable.", "Swift, smart, unmistakable.", "Your spot to shine."]
+        },
+        T: {
+          keywords: ["tech", "track", "turbo", "time", "team", "trail", "tool", "tide", "top", "tune", "tackle", "craft"],
+          reason: "Steady and capable for tools, tracks, teams, and dependable projects.",
+          taglines: ["On track every time.", "Tools that pull their weight.", "Built for the long trail."]
+        },
+        U: {
+          keywords: ["up", "unit", "unity", "urban", "utility", "ultra", "universe", "uplift", "craft", "hub", "edge", "spark"],
+          reason: "Uplifting and direct for unified teams, useful utilities, and rising ideas.",
+          taglines: ["Always moving up.", "Useful from day one.", "Uplift your everyday."]
+        },
+        V: {
+          keywords: ["vibe", "vault", "velocity", "vanguard", "vision", "volt", "venture", "view", "craft", "spark", "edge", "hub"],
+          reason: "Sleek and high-momentum for visionaries, velocity, and bold ventures.",
+          taglines: ["High velocity, clear vision.", "Set the vibe early.", "Built for bold ventures."]
+        },
+        W: {
+          keywords: ["wave", "work", "works", "wise", "wild", "wire", "world", "win", "craft", "spark", "hub", "edge"],
+          reason: "Wide-reaching and active for workshops, creative waves, and winning ideas.",
+          taglines: ["Ride the next wave.", "Works hard, looks sharp.", "Big ideas in motion."]
+        },
+        X: {
+          keywords: ["xpress", "extra", "zenith", "craft", "spark", "edge", "hub", "fast", "pro", "lab", "grid", "play"],
+          reason: "Eye-catching and distinct for standout names, extra punch, and bold marks.",
+          taglines: ["Extra punch in one mark.", "Stand apart with ease.", "Bold by design."]
+        },
+        Y: {
+          keywords: ["yard", "youth", "yes", "yield", "craft", "spark", "hub", "edge", "play", "sun", "joy", "glow"],
+          reason: "Bright and friendly for energetic crews, creative spaces, and optimistic brands.",
+          taglines: ["Say yes to standing out.", "Bright energy, simple mark.", "Made to inspire."]
+        },
+        Z: {
+          keywords: ["zen", "zoom", "zone", "zap", "zeal", "craft", "spark", "edge", "hub", "fast", "play", "glow"],
+          reason: "Fast and memorable — great for high-speed action or calm, focused spaces.",
+          taglines: ["Zoom in on what matters.", "Zero clutter, full focus.", "A clean finish every time."]
+        }
+      };
+
+      const state = {
+        claimedLetter: "A",
+        tray: [],
+        collectEnabled: true,
+        mode: "both",
+        darkMode: false
+      };
+
+      const elements = {
+        themeToggleBtn: document.getElementById("themeToggleBtn"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeLabel: document.getElementById("themeLabel"),
+        claimedSymbol: document.getElementById("claimedSymbol"),
+        claimedTitle: document.getElementById("claimedTitle"),
+        claimedSub: document.getElementById("claimedSub"),
+        copyClaimedBtn: document.getElementById("copyClaimedBtn"),
+        collectToggle: document.getElementById("collectToggle"),
+        trayItems: document.getElementById("trayItems"),
+        trayCount: document.getElementById("trayCount"),
+        copyTrayBtn: document.getElementById("copyTrayBtn"),
+        clearTrayBtn: document.getElementById("clearTrayBtn"),
+        modeButtons: Array.from(document.querySelectorAll(".mode-btn")),
+        brainSection: document.getElementById("brainSection"),
+        brainForm: document.getElementById("brainForm"),
+        brainInput: document.getElementById("brainInput"),
+        brainFindBtn: document.getElementById("brainFindBtn"),
+        brainStatus: document.getElementById("brainStatus"),
+        brainResults: document.getElementById("brainResults"),
+        pickerSection: document.getElementById("pickerSection"),
+        marksGrid: document.getElementById("marksGrid"),
+        toast: document.getElementById("toast")
+      };
+
+      let toastTimer = null;
+
+      /** Display a temporary toast notification */
+      function showToast(message) {
+        elements.toast.textContent = message;
+        elements.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          elements.toast.classList.remove("show");
+        }, 1800);
+      }
+
+      /** Briefly flash a button green with confirmation text */
+      function flashButton(btn, labelText) {
+        if (!btn) return;
+        const originalHtml = btn.innerHTML;
+        btn.classList.add("btn-flash");
+        if (labelText) btn.textContent = labelText;
+        setTimeout(() => {
+          btn.classList.remove("btn-flash");
+          btn.innerHTML = originalHtml;
+        }, 900);
+      }
+
+      /** Copy text reliably using execCommand('copy') for broad iframe compatibility */
+      function copyText(text) {
+        if (!text) return false;
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.left = "-9999px";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(helper);
+        return ok;
+      }
+
+      /** Apply light or dark theme and persist to localStorage */
+      function applyTheme(dark) {
+        state.darkMode = Boolean(dark);
+        document.body.classList.toggle("dark", state.darkMode);
+        if (state.darkMode) {
+          elements.themeIcon.textContent = "☀️";
+          elements.themeLabel.textContent = "Light Mode";
+        } else {
+          elements.themeIcon.textContent = "🌙";
+          elements.themeLabel.textContent = "Dark Mode";
+        }
+        try {
+          localStorage.setItem("mff_theme_dark", state.darkMode ? "1" : "0");
+        } catch (_) {}
+      }
+
+      /** Update the Claimed Mark card */
+      function updateClaimedUI() {
+        const mark = CIRCLED_MARKS[state.claimedLetter] || "Ⓐ";
+        elements.claimedSymbol.textContent = mark;
+        elements.claimedTitle.textContent = `Mark ${state.claimedLetter} (${mark})`;
+        elements.claimedSub.textContent = "Free to use in your business — copied & ready.";
+      }
+
+      /** Update the Multi-Mark Tray card */
+      function updateTrayUI() {
+        elements.collectToggle.checked = state.collectEnabled;
+        elements.trayCount.textContent = `${state.tray.length} ${state.tray.length === 1 ? "mark" : "marks"} collected`;
+
+        if (state.tray.length === 0) {
+          elements.trayItems.innerHTML = '<span class="tray-empty">No marks in tray yet. Tap marks to collect a set.</span>';
+          return;
+        }
+
+        elements.trayItems.innerHTML = "";
+        state.tray.forEach((letter, idx) => {
+          const mark = CIRCLED_MARKS[letter];
+          const chip = document.createElement("span");
+          chip.className = "tray-chip";
+          chip.innerHTML = `<span>${mark}</span><button type="button" aria-label="Remove ${mark}" title="Remove">×</button>`;
+          chip.querySelector("button").addEventListener("click", () => {
+            state.tray.splice(idx, 1);
+            updateTrayUI();
+          });
+          elements.trayItems.appendChild(chip);
+        });
+      }
+
+      /** Claim a mark, add to tray if Collect is enabled, and copy immediately */
+      function claimMark(letter, sourceBtn) {
+        const cleanLetter = ALPHABET.includes(letter) ? letter : "A";
+        const mark = CIRCLED_MARKS[cleanLetter];
+        state.claimedLetter = cleanLetter;
+
+        if (state.collectEnabled) {
+          state.tray.push(cleanLetter);
+          updateTrayUI();
+        }
+
+        updateClaimedUI();
+        copyText(mark);
+
+        if (sourceBtn) {
+          sourceBtn.classList.add("pressed");
+          setTimeout(() => sourceBtn.classList.remove("pressed"), 220);
+        }
+
+        showToast(`It's yours! Copied ${mark}`);
+      }
+
+      /** Switch visible sections between Both, Pick It Yourself, and MFF Brain */
+      function setMode(mode) {
+        state.mode = mode;
+        elements.modeButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === mode);
+        });
+
+        if (mode === "both") {
+          elements.brainSection.classList.remove("hidden");
+          elements.pickerSection.classList.remove("hidden");
+        } else if (mode === "brain") {
+          elements.brainSection.classList.remove("hidden");
+          elements.pickerSection.classList.add("hidden");
+        } else if (mode === "pick") {
+          elements.brainSection.classList.add("hidden");
+          elements.pickerSection.classList.remove("hidden");
+        }
+      }
+
+      /** Generate a short tagline tailored to the input name and letter */
+      function buildTagline(rawName, letter, kbEntry) {
+        const cleanName = (rawName || "").trim();
+        const templates = kbEntry.taglines;
+        const hash = (cleanName + letter).split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const baseLine = templates[hash % templates.length];
+
+        if (!cleanName) {
+          return `${CIRCLED_MARKS[letter]} — ${baseLine}`;
+        }
+        if (cleanName.length <= 28) {
+          return `${cleanName} — ${baseLine}`;
+        }
+        return baseLine;
+      }
+
+      /** Score and pick the top 3 circled marks offline based on input keywords & initials */
+      function recommendMarksFromBrain(rawInput) {
+        const cleaned = (rawInput || "").trim();
+        const lower = cleaned.toLowerCase();
+        const tokens = lower.replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+        const firstLetters = tokens.map((t) => t[0].toUpperCase()).filter((ch) => ALPHABET.includes(ch));
+
+        const scores = {};
+        ALPHABET.forEach((letter) => {
+          scores[letter] = 0;
+        });
+
+        if (firstLetters.length > 0) {
+          scores[firstLetters[0]] += 12;
+          if (firstLetters.length > 1) {
+            scores[firstLetters[firstLetters.length - 1]] += 7;
+          }
+          firstLetters.slice(1, -1).forEach((ch) => {
+            scores[ch] += 5;
+          });
+        }
+
+        ALPHABET.forEach((letter) => {
+          const entry = MFF_BRAIN_KB[letter];
+          entry.keywords.forEach((kw) => {
+            if (lower.includes(kw)) {
+              scores[letter] += 9;
+            }
+            tokens.forEach((tok) => {
+              if (tok.startsWith(kw) || kw.startsWith(tok)) {
+                scores[letter] += 4;
+              }
+            });
+          });
+        });
+
+        const seed = lower.split("").reduce((s, c) => s + c.charCodeAt(0), 0);
+        const ranked = ALPHABET.slice().sort((a, b) => {
+          if (scores[b] !== scores[a]) return scores[b] - scores[a];
+          const hashA = ((a.charCodeAt(0) * 31 + seed) % 97);
+          const hashB = ((b.charCodeAt(0) * 31 + seed) % 97);
+          return hashA - hashB;
+        });
+
+        const pickedLetters = [];
+        if (firstLetters[0] && !pickedLetters.includes(firstLetters[0])) {
+          pickedLetters.push(firstLetters[0]);
+        }
+        for (const candidate of ranked) {
+          if (pickedLetters.length >= 3) break;
+          if (!pickedLetters.includes(candidate)) {
+            pickedLetters.push(candidate);
+          }
+        }
+
+        return pickedLetters.slice(0, 3).map((letter, idx) => {
+          const entry = MFF_BRAIN_KB[letter];
+          let reason = entry.reason;
+          if (idx === 0 && firstLetters[0] === letter && cleaned) {
+            reason = `Matches the starting letter of "${cleaned}" — ${entry.reason.charAt(0).toLowerCase() + entry.reason.slice(1)}`;
+          }
+          const tagline = buildTagline(cleaned, letter, entry);
+          return {
+            letter,
+            mark: CIRCLED_MARKS[letter],
+            reason,
+            tagline
+          };
+        });
+      }
+
+      /** Render the 3 recommendation cards from MFF Brain */
+      function renderBrainRecommendations(recommendations) {
+        elements.brainResults.innerHTML = "";
+        recommendations.forEach((rec) => {
+          const card = document.createElement("div");
+          card.className = "rec-card";
+
+          const top = document.createElement("div");
+          top.className = "rec-top";
+
+          const markBtn = document.createElement("button");
+          markBtn.type = "button";
+          markBtn.className = "rec-mark-btn";
+          markBtn.textContent = rec.mark;
+          markBtn.title = `Claim and copy ${rec.mark}`;
+          markBtn.setAttribute("aria-label", `Claim and copy Mark ${rec.letter} (${rec.mark})`);
+          markBtn.addEventListener("click", () => claimMark(rec.letter, markBtn));
+
+          const info = document.createElement("div");
+          info.innerHTML = `
+            <div class="rec-letter-label">Mark ${rec.letter} (${rec.mark})</div>
+            <div class="rec-reason">${rec.reason}</div>
+          `;
+
+          top.appendChild(markBtn);
+          top.appendChild(info);
+
+          const taglineBox = document.createElement("div");
+          taglineBox.className = "tagline-box";
+          taglineBox.innerHTML = `
+            <span class="tagline-label">Suggested Tagline</span>
+            <span class="tagline-text">${rec.tagline}</span>
+          `;
+
+          const actions = document.createElement("div");
+          actions.className = "rec-actions";
+
+          const copyTagBtn = document.createElement("button");
+          copyTagBtn.type = "button";
+          copyTagBtn.className = "btn btn-sm";
+          copyTagBtn.textContent = "Copy Tagline";
+          copyTagBtn.addEventListener("click", () => {
+            copyText(rec.tagline);
+            flashButton(copyTagBtn, "Copied!");
+            showToast("Copied tagline!");
+          });
+
+          const copyBothBtn = document.createElement("button");
+          copyBothBtn.type = "button";
+          copyBothBtn.className = "btn btn-sm btn-primary";
+          copyBothBtn.textContent = "Mark + Tagline";
+          copyBothBtn.addEventListener("click", () => {
+            const combined = `${rec.mark} ${rec.tagline}`;
+            copyText(combined);
+            flashButton(copyBothBtn, "Copied!");
+            showToast(`Copied ${rec.mark} + tagline!`);
+          });
+
+          actions.appendChild(copyTagBtn);
+          actions.appendChild(copyBothBtn);
+
+          card.appendChild(top);
+          card.appendChild(taglineBox);
+          card.appendChild(actions);
+
+          elements.brainResults.appendChild(card);
+        });
+      }
+
+      /** Build the full Ⓐ–Ⓩ tap-to-claim grid */
+      function buildPickerGrid() {
+        elements.marksGrid.innerHTML = "";
+        ALPHABET.forEach((letter) => {
+          const mark = CIRCLED_MARKS[letter];
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "mark-tile";
+          tile.setAttribute("aria-label", `Claim and copy Mark ${letter} (${mark})`);
+          tile.innerHTML = `
+            <span class="mark-char">${mark}</span>
+            <span class="mark-sub">MARK ${letter}</span>
+          `;
+          tile.addEventListener("click", () => claimMark(letter, tile));
+          elements.marksGrid.appendChild(tile);
+        });
+      }
+
+      // Event Listeners
+      elements.themeToggleBtn.addEventListener("click", () => {
+        applyTheme(!state.darkMode);
+      });
+
+      elements.copyClaimedBtn.addEventListener("click", () => {
+        const mark = CIRCLED_MARKS[state.claimedLetter] || "Ⓐ";
+        copyText(mark);
+        flashButton(elements.copyClaimedBtn, "Copied!");
+        showToast(`Copied ${mark}`);
+      });
+
+      elements.collectToggle.addEventListener("change", (e) => {
+        state.collectEnabled = e.target.checked;
+        showToast(state.collectEnabled ? "Tray collection ON" : "Tray collection OFF");
+      });
+
+      elements.copyTrayBtn.addEventListener("click", () => {
+        if (state.tray.length === 0) {
+          showToast("Tray is empty");
+          return;
+        }
+        const combined = state.tray.map((ch) => CIRCLED_MARKS[ch]).join(" ");
+        copyText(combined);
+        flashButton(elements.copyTrayBtn, "Copied All!");
+        showToast(`Copied ${state.tray.length} marks!`);
+      });
+
+      elements.clearTrayBtn.addEventListener("click", () => {
+        state.tray = [];
+        updateTrayUI();
+        showToast("Tray cleared");
+      });
+
+      elements.modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setMode(btn.dataset.mode);
+        });
+      });
+
+      elements.brainForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const queryText = elements.brainInput.value.trim();
+        elements.brainStatus.textContent = "MFF Brain thinking...";
+        elements.brainFindBtn.disabled = true;
+
+        setTimeout(() => {
+          const recs = recommendMarksFromBrain(queryText || "Spark Studio");
+          renderBrainRecommendations(recs);
+          elements.brainStatus.textContent = queryText
+            ? `Top picks for "${queryText}" — tap any mark to claim.`
+            : "Showing starter picks — type any brand name for custom matches.";
+          elements.brainFindBtn.disabled = false;
+        }, 250);
+      });
+
+      // Initialize App
+      try {
+        const savedDark = localStorage.getItem("mff_theme_dark") === "1";
+        applyTheme(savedDark);
+      } catch (_) {
+        applyTheme(false);
+      }
+
+      buildPickerGrid();
+      updateClaimedUI();
+      updateTrayUI();
+      setMode("both");
+      renderBrainRecommendations(recommendMarksFromBrain("Apex Studio"));
+      elements.brainStatus.textContent = "Sample picks ready — enter your name and tap Find My Mark.";
+    })();
+  </script>
+</body>
+</html>
